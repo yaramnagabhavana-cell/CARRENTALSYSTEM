@@ -1,3 +1,4 @@
+param([switch]$KeepAlive)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -47,3 +48,7 @@ Start-Process -FilePath "cmd.exe" `
     -WindowStyle Hidden
 
 Write-Host "DriveEase startup initiated. Eureka: http://localhost:8761 | API Gateway: http://localhost:8080 | App: http://localhost:5173" -ForegroundColor Green
+
+if ($KeepAlive) {
+    while ($true) { Start-Sleep -Seconds 30 }
+}

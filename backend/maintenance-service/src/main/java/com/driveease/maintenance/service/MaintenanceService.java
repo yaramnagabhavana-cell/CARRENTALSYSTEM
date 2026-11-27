@@ -9,7 +9,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
@@ -26,13 +26,16 @@ public class MaintenanceService {
 
     private final MaintenanceRepository maintenanceRepository;
     private final RestTemplate restTemplate;
+    private final TransactionTemplate transactionTemplate;
 
-    public MaintenanceService(MaintenanceRepository maintenanceRepository, RestTemplate restTemplate) {
+    public MaintenanceService(MaintenanceRepository maintenanceRepository,
+                              RestTemplate restTemplate,
+                              TransactionTemplate transactionTemplate) {
         this.maintenanceRepository = maintenanceRepository;
         this.restTemplate = restTemplate;
+        this.transactionTemplate = transactionTemplate;
     }
 
-    @Transactional
     public MaintenanceDto addMaintenance(MaintenanceRequest request) {
         if (request.getExpectedCompletionDate().isBefore(request.getStartDate())) {
             throw new ApiException(400, "Expected completion date must be on or after the start date.");
@@ -42,24 +45,27 @@ public class MaintenanceService {
         MaintenanceRecord.MaintenanceStatus status = parseStatus(
                 request.getMaintenanceStatus(), MaintenanceRecord.MaintenanceStatus.SCHEDULED);
 
-        MaintenanceRecord record = new MaintenanceRecord();
-        record.setVehicleId(request.getVehicleId());
-        record.setVehicleName(String.valueOf(vehicle.get("vehicleName")));
-        record.setRegistrationNumber(String.valueOf(vehicle.get("registrationNumber")));
-        record.setMaintenanceType(request.getMaintenanceType().trim());
-        record.setDescription(request.getDescription().trim());
-        record.setStartDate(request.getStartDate());
-        record.setExpectedCompletionDate(request.getExpectedCompletionDate());
-        record.setActualCompletionDate(request.getActualCompletionDate());
-        record.setMaintenanceCost(request.getMaintenanceCost() != null ? request.getMaintenanceCost() : BigDecimal.ZERO);
-        record.setMaintenanceStatus(status);
-        record.setRemarks(request.getRemarks() != null ? request.getRemarks().trim() : "");
+        MaintenanceRecord saved = transactionTemplate.execute(tx -> {
+            MaintenanceRecord record = new MaintenanceRecord();
+            record.setVehicleId(request.getVehicleId());
+            record.setVehicleName(String.valueOf(vehicle.get("vehicleName")));
+            record.setRegistrationNumber(String.valueOf(vehicle.get("registrationNumber")));
+            record.setMaintenanceType(request.getMaintenanceType().trim());
+            record.setDescription(request.getDescription().trim());
+            record.setStartDate(request.getStartDate());
+            record.setExpectedCompletionDate(request.getExpectedCompletionDate());
+            record.setActualCompletionDate(request.getActualCompletionDate());
+            record.setMaintenanceCost(request.getMaintenanceCost() != null ? request.getMaintenanceCost() : BigDecimal.ZERO);
+            record.setMaintenanceStatus(status);
+            record.setRemarks(request.getRemarks() != null ? request.getRemarks().trim() : "");
 
-        if (status == MaintenanceRecord.MaintenanceStatus.COMPLETED && record.getActualCompletionDate() == null) {
-            record.setActualCompletionDate(LocalDate.now());
-        }
+            if (status == MaintenanceRecord.MaintenanceStatus.COMPLETED && record.getActualCompletionDate() == null) {
+                record.setActualCompletionDate(LocalDate.now());
+            }
 
-        MaintenanceRecord saved = maintenanceRepository.save(record);
+            return maintenanceRepository.save(record);
+        });
+
         syncVehicleStatus(saved.getVehicleId());
 
         notifyAdmins("Vehicle Maintenance " + saved.getMaintenanceStatus().name(),
@@ -69,35 +75,37 @@ public class MaintenanceService {
         return MaintenanceDto.fromEntity(saved);
     }
 
-    @Transactional
     public MaintenanceDto updateMaintenance(Long id, MaintenanceRequest request) {
-        MaintenanceRecord record = maintenanceRepository.findById(id)
-                .orElseThrow(() -> new ApiException(404, "Maintenance record not found."));
-
         if (request.getExpectedCompletionDate().isBefore(request.getStartDate())) {
             throw new ApiException(400, "Expected completion date must be on or after the start date.");
         }
 
-        MaintenanceRecord.MaintenanceStatus status = parseStatus(
-                request.getMaintenanceStatus(), record.getMaintenanceStatus());
+        MaintenanceRecord saved = transactionTemplate.execute(tx -> {
+            MaintenanceRecord record = maintenanceRepository.findById(id)
+                    .orElseThrow(() -> new ApiException(404, "Maintenance record not found."));
 
-        record.setMaintenanceType(request.getMaintenanceType().trim());
-        record.setDescription(request.getDescription().trim());
-        record.setStartDate(request.getStartDate());
-        record.setExpectedCompletionDate(request.getExpectedCompletionDate());
-        record.setActualCompletionDate(request.getActualCompletionDate());
-        record.setMaintenanceCost(request.getMaintenanceCost() != null ? request.getMaintenanceCost() : record.getMaintenanceCost());
-        record.setMaintenanceStatus(status);
-        record.setRemarks(request.getRemarks() != null ? request.getRemarks().trim() : record.getRemarks());
+            MaintenanceRecord.MaintenanceStatus status = parseStatus(
+                    request.getMaintenanceStatus(), record.getMaintenanceStatus());
 
-        if (status == MaintenanceRecord.MaintenanceStatus.COMPLETED && record.getActualCompletionDate() == null) {
-            record.setActualCompletionDate(LocalDate.now());
-        }
+            record.setMaintenanceType(request.getMaintenanceType().trim());
+            record.setDescription(request.getDescription().trim());
+            record.setStartDate(request.getStartDate());
+            record.setExpectedCompletionDate(request.getExpectedCompletionDate());
+            record.setActualCompletionDate(request.getActualCompletionDate());
+            record.setMaintenanceCost(request.getMaintenanceCost() != null ? request.getMaintenanceCost() : record.getMaintenanceCost());
+            record.setMaintenanceStatus(status);
+            record.setRemarks(request.getRemarks() != null ? request.getRemarks().trim() : record.getRemarks());
 
-        MaintenanceRecord saved = maintenanceRepository.save(record);
+            if (status == MaintenanceRecord.MaintenanceStatus.COMPLETED && record.getActualCompletionDate() == null) {
+                record.setActualCompletionDate(LocalDate.now());
+            }
+
+            return maintenanceRepository.save(record);
+        });
+
         syncVehicleStatus(saved.getVehicleId());
 
-        if (status == MaintenanceRecord.MaintenanceStatus.COMPLETED) {
+        if (saved.getMaintenanceStatus() == MaintenanceRecord.MaintenanceStatus.COMPLETED) {
             notifyAdmins("Maintenance Completed",
                     saved.getVehicleName() + " completed maintenance (" + saved.getMaintenanceType() + "). Availability recalculated.",
                     "MAINTENANCE_COMPLETED");
