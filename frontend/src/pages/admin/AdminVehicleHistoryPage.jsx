@@ -8,6 +8,7 @@ import BookingStatus from '../../components/BookingStatus';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminVehicleHistoryPage() {
   const [searchParams] = useSearchParams();
@@ -47,7 +48,7 @@ export default function AdminVehicleHistoryPage() {
     { key: 'customerName', label: 'Customer' },
     { key: 'pickupDateTime', label: 'Pickup', render: (b) => new Date(b.pickupDateTime).toLocaleDateString() },
     { key: 'returnDateTime', label: 'Return', render: (b) => new Date(b.returnDateTime).toLocaleDateString() },
-    { key: 'totalAmount', label: 'Amount', render: (b) => `$${Number(b.totalAmount).toFixed(2)}` },
+    { key: 'totalAmount', label: 'Amount', render: (b) => formatINR(b.totalAmount) },
     { key: 'bookingStatus', label: 'Status', render: (b) => <BookingStatus status={b.bookingStatus} /> },
   ];
 
@@ -56,7 +57,7 @@ export default function AdminVehicleHistoryPage() {
     { key: 'description', label: 'Description' },
     { key: 'startDate', label: 'Start Date' },
     { key: 'expectedCompletionDate', label: 'Expected End' },
-    { key: 'maintenanceCost', label: 'Cost', render: (m) => `$${Number(m.maintenanceCost).toFixed(2)}` },
+    { key: 'maintenanceCost', label: 'Cost', render: (m) => formatINR(m.maintenanceCost) },
     {
       key: 'maintenanceStatus',
       label: 'Status',
@@ -118,13 +119,13 @@ export default function AdminVehicleHistoryPage() {
               <StatCard title="Completed Rentals" value={lifecycle.completedRentals} icon={Car} accent="#059669" />
               <StatCard
                 title="Rental Revenue"
-                value={`$${Number(lifecycle.totalRevenue || 0).toFixed(2)}`}
+                value={formatINR(lifecycle.totalRevenue)}
                 icon={DollarSign}
                 accent="#0f172a"
               />
               <StatCard
                 title="Total Maintenance Cost"
-                value={`$${Number(lifecycle.totalMaintenanceCost || 0).toFixed(2)}`}
+                value={formatINR(lifecycle.totalMaintenanceCost)}
                 icon={Wrench}
                 accent="#dc2626"
               />

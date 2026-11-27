@@ -5,6 +5,7 @@ import StatCard from '../../components/StatCard';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminStatisticsPage() {
   const [stats, setStats] = useState(null);
@@ -44,7 +45,7 @@ export default function AdminStatisticsPage() {
           <div className="stats-grid">
             <StatCard
               title="Total Revenue"
-              value={`$${Number(stats.totalRevenue || 0).toFixed(2)}`}
+              value={formatINR(stats.totalRevenue)}
               icon={DollarSign}
               accent="#059669"
             />
@@ -52,7 +53,7 @@ export default function AdminStatisticsPage() {
             <StatCard title="Fleet Size" value={stats.totalVehicles} icon={Car} accent="#0f172a" />
             <StatCard
               title="Total Maintenance Spend"
-              value={`$${Number(stats.maintenanceSummary?.totalMaintenanceCost || 0).toFixed(2)}`}
+              value={formatINR(stats.maintenanceSummary?.totalMaintenanceCost)}
               icon={Wrench}
               accent="#dc2626"
             />

@@ -37,7 +37,7 @@ export default function LoginPage() {
       } else if (fromPath && !String(fromPath).startsWith('/admin')) {
         navigate(fromPath, { replace: true });
       } else {
-        navigate('/customer/dashboard', { replace: true });
+        navigate('/', { replace: true });
       }
     } catch (err) {
       setError(err.message);
@@ -111,7 +111,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() =>
-                  setInfo('To reset your password, please contact DriveEase support at support@driveease.com.')
+                  setInfo('To reset your password, please contact DriveEase support at support@driveease.in (+91 98765 43210).')
                 }
                 style={{
                   background: 'none',

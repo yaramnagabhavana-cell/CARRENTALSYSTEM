@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { CalendarCheck, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { bookingApi } from '../api/bookingApi';
 import { useAuth } from '../context/AuthContext';
+import { formatINR } from '../utils/formatCurrency';
 
 export default function BookingForm({ vehicle }) {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -12,8 +13,8 @@ export default function BookingForm({ vehicle }) {
   const [pickupTime, setPickupTime] = useState('10:00');
   const [returnDate, setReturnDate] = useState('');
   const [returnTime, setReturnTime] = useState('10:00');
-  const [pickupLocation, setPickupLocation] = useState('DriveEase City Hub');
-  const [dropoffLocation, setDropoffLocation] = useState('DriveEase City Hub');
+  const [pickupLocation, setPickupLocation] = useState('DriveEase Hub, Hyderabad');
+  const [dropoffLocation, setDropoffLocation] = useState('DriveEase Hub, Hyderabad');
 
   const [availability, setAvailability] = useState(null);
   const [checking, setChecking] = useState(false);
@@ -227,7 +228,7 @@ export default function BookingForm({ vehicle }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, fontSize: '0.9rem' }}>
                 <div>
                   <div style={{ color: '#64748b' }}>Daily Price</div>
-                  <strong>${Number(availability.dailyPrice).toFixed(2)}</strong>
+                  <strong>{formatINR(availability.dailyPrice)}</strong>
                 </div>
                 <div>
                   <div style={{ color: '#64748b' }}>Rental Duration</div>
@@ -236,7 +237,7 @@ export default function BookingForm({ vehicle }) {
                 <div>
                   <div style={{ color: '#64748b' }}>Total Rental Cost</div>
                   <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>
-                    ${Number(availability.totalAmount).toFixed(2)}
+                    {formatINR(availability.totalAmount)}
                   </strong>
                 </div>
               </div>

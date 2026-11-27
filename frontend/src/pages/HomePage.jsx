@@ -273,13 +273,13 @@ export default function HomePage() {
               </p>
               <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginTop: 18, fontSize: '0.9rem', color: '#93c5fd' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Mail size={16} /> support@driveease.com
+                  <Mail size={16} /> support@driveease.in
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Phone size={16} /> +1 (800) 555-0199
+                  <Phone size={16} /> +91 98765 43210
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <MapPin size={16} /> DriveEase Fleet Center
+                  <MapPin size={16} /> DriveEase Fleet Center, Hyderabad, India
                 </span>
               </div>
             </div>

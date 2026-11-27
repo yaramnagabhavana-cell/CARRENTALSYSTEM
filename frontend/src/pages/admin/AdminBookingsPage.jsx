@@ -6,6 +6,7 @@ import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
 import { bookingApi } from '../../api/bookingApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminBookingsPage() {
   const [bookings, setBookings] = useState([]);
@@ -120,7 +121,7 @@ export default function AdminBookingsPage() {
     {
       key: 'totalAmount',
       label: 'Amount',
-      render: (b) => <strong>${Number(b.totalAmount).toFixed(2)}</strong>,
+      render: (b) => <strong>{formatINR(b.totalAmount)}</strong>,
     },
     { key: 'bookingStatus', label: 'Status', render: (b) => <BookingStatus status={b.bookingStatus} /> },
     {
@@ -217,7 +218,7 @@ export default function AdminBookingsPage() {
                 {modalAction === 'COMPLETED' && (
                   <div className="form-grid">
                     <div className="form-group">
-                      <label className="form-label">Additional Charges ($)</label>
+                      <label className="form-label">Additional Charges (₹)</label>
                       <input
                         type="number"
                         min="0"

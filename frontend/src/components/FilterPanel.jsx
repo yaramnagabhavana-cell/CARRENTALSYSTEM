@@ -101,24 +101,24 @@ export default function FilterPanel({
           </div>
 
           <div className="form-group" style={{ marginBottom: 0 }}>
-            <label className="form-label">Min Price ($/day)</label>
+            <label className="form-label">Min Price (₹/day)</label>
             <input
               type="number"
               min="0"
               className="form-control"
-              placeholder="e.g. 30"
+              placeholder="e.g. 1500"
               value={filters.minPrice || ''}
               onChange={(e) => handleField('minPrice', e.target.value)}
             />
           </div>
 
           <div className="form-group" style={{ marginBottom: 0 }}>
-            <label className="form-label">Max Price ($/day)</label>
+            <label className="form-label">Max Price (₹/day)</label>
             <input
               type="number"
               min="0"
               className="form-control"
-              placeholder="e.g. 200"
+              placeholder="e.g. 10000"
               value={filters.maxPrice || ''}
               onChange={(e) => handleField('maxPrice', e.target.value)}
             />

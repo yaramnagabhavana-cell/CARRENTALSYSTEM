@@ -5,6 +5,7 @@ import BookingStatus from '../../components/BookingStatus';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminCustomersPage() {
   const [customers, setCustomers] = useState([]);
@@ -139,7 +140,7 @@ export default function AdminCustomersPage() {
                       <div>
                         <div style={{ fontWeight: 600 }}>{b.bookingReference} &bull; {b.vehicleName}</div>
                         <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                          ${Number(b.totalAmount).toFixed(2)}
+                          {formatINR(b.totalAmount)}
                         </div>
                       </div>
                       <BookingStatus status={b.bookingStatus} />

@@ -18,6 +18,7 @@ import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
 import { notificationApi } from '../../api/notificationApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 function BarChartCard({ title, entries, color = '#2563eb' }) {
   const max = Math.max(1, ...entries.map(([, val]) => Number(val) || 0));
@@ -188,7 +189,7 @@ export default function AdminDashboardPage() {
                   <div>
                     <div style={{ color: '#64748b', fontSize: '0.84rem' }}>Total Maintenance Cost</div>
                     <strong style={{ fontSize: '1.3rem' }}>
-                      ${Number(stats.maintenanceSummary?.totalMaintenanceCost || 0).toFixed(2)}
+                      {formatINR(stats.maintenanceSummary?.totalMaintenanceCost)}
                     </strong>
                   </div>
                 </div>
@@ -218,7 +219,7 @@ export default function AdminDashboardPage() {
                             {b.bookingReference} &bull; {b.vehicleName}
                           </div>
                           <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                            {b.customerName} &bull; ${Number(b.totalAmount).toFixed(2)}
+                            {b.customerName} &bull; {formatINR(b.totalAmount)}
                           </div>
                         </div>
                         <BookingStatus status={b.bookingStatus} />

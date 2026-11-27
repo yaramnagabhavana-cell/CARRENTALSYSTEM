@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Fuel, Settings2 } from 'lucide-react';
+import { formatINR } from '../utils/formatCurrency';
 
 const FALLBACK_CAR_IMAGE =
   'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80';
@@ -76,7 +77,7 @@ export default function VehicleCard({ vehicle, basePath = '/cars' }) {
         >
           <div>
             <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
-              ${Number(vehicle.dailyPrice).toFixed(2)}
+              {formatINR(vehicle.dailyPrice)}
             </span>
             <span style={{ fontSize: '0.82rem', color: '#64748b' }}> / day</span>
           </div>

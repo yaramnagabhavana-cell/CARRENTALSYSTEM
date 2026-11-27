@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import BookingStatus from './BookingStatus';
+import { formatINR } from '../utils/formatCurrency';
 
 export default function BookingCard({ booking, onCancel }) {
   const canCancel = booking.bookingStatus === 'PENDING' || booking.bookingStatus === 'CONFIRMED';
@@ -29,7 +30,7 @@ export default function BookingCard({ booking, onCancel }) {
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Total Cost</div>
             <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-              ${Number(booking.totalAmount).toFixed(2)}
+              {formatINR(booking.totalAmount)}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>

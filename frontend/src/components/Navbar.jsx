@@ -30,28 +30,28 @@ export default function Navbar() {
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <nav className="nav-links">
-          <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Home
-          </NavLink>
-          <NavLink to="/cars" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Browse Cars
-          </NavLink>
-          <a href="/#about" className="nav-link">
-            About
-          </a>
-          <a href="/#contact" className="nav-link">
-            Contact
-          </a>
-          {isAuthenticated && (
+        {isAuthenticated && (
+          <nav className="nav-links">
+            <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              Home
+            </NavLink>
+            <NavLink to="/cars" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              Browse Cars
+            </NavLink>
+            <a href="/#about" className="nav-link">
+              About
+            </a>
+            <a href="/#contact" className="nav-link">
+              Contact
+            </a>
             <NavLink
               to={isAdmin ? '/admin/dashboard' : '/customer/dashboard'}
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             >
               Dashboard
             </NavLink>
-          )}
-        </nav>
+          </nav>
+        )}
 
         <div className="nav-actions">
           {!isAuthenticated ? (

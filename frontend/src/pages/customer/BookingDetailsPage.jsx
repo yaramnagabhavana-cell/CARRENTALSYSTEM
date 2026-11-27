@@ -6,6 +6,7 @@ import BookingStatus from '../../components/BookingStatus';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { bookingApi } from '../../api/bookingApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function BookingDetailsPage() {
   const { id } = useParams();
@@ -107,13 +108,13 @@ export default function BookingDetailsPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.82rem', color: '#64748b' }}>Daily Price</div>
-                  <strong>${Number(booking.dailyPrice).toFixed(2)} / day</strong>
+                  <strong>{formatINR(booking.dailyPrice)} / day</strong>
                 </div>
               </div>
 
               {Number(booking.additionalCharges) > 0 && (
                 <div style={{ marginBottom: 12, fontSize: '0.92rem', color: '#475569' }}>
-                  Additional Return Charges: <strong>${Number(booking.additionalCharges).toFixed(2)}</strong>
+                  Additional Return Charges: <strong>{formatINR(booking.additionalCharges)}</strong>
                 </div>
               )}
 
@@ -131,7 +132,7 @@ export default function BookingDetailsPage() {
               >
                 <span style={{ fontWeight: 700, color: '#334155' }}>Total Rental Cost</span>
                 <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
-                  ${Number(booking.totalAmount).toFixed(2)}
+                  {formatINR(booking.totalAmount)}
                 </span>
               </div>
 

@@ -238,7 +238,7 @@ export default function AdminVehicleFormPage() {
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Daily Rental Price ($)</label>
+                  <label className="form-label">Daily Rental Price (₹)</label>
                   <input
                     type="number"
                     min="1"

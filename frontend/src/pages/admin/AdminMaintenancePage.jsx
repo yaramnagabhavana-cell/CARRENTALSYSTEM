@@ -6,6 +6,7 @@ import DataTable from '../../components/DataTable';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { maintenanceApi } from '../../api/maintenanceApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminMaintenancePage() {
   const [records, setRecords] = useState([]);
@@ -74,7 +75,7 @@ export default function AdminMaintenancePage() {
     {
       key: 'maintenanceCost',
       label: 'Cost',
-      render: (r) => <strong>${Number(r.maintenanceCost).toFixed(2)}</strong>,
+      render: (r) => <strong>{formatINR(r.maintenanceCost)}</strong>,
     },
     {
       key: 'maintenanceStatus',

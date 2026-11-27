@@ -30,12 +30,35 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<HomePage />} />
+          {/* Login-first gate: unauthenticated users are directed to /login before entering the site */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/cars" element={<BrowseCarsPage />} />
-          <Route path="/cars/:id" element={<VehicleDetailsPage />} />
+
+          {/* Authenticated Website Routes */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute allowedRoles={['CUSTOMER', 'ADMIN']}>
+                <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cars"
+            element={
+              <ProtectedRoute allowedRoles={['CUSTOMER', 'ADMIN']}>
+                <BrowseCarsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cars/:id"
+            element={
+              <ProtectedRoute allowedRoles={['CUSTOMER', 'ADMIN']}>
+                <VehicleDetailsPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Customer Routes */}
           <Route

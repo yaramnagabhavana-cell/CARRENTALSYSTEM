@@ -36,9 +36,9 @@ export default function Footer() {
           <div>
             <h4 style={{ color: '#fff', margin: '0 0 12px', fontSize: '0.95rem' }}>Contact</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.9rem', color: '#94a3b8' }}>
-              <span>support@driveease.com</span>
-              <span>+1 (800) 555-0199</span>
-              <span>DriveEase Fleet Center</span>
+              <span>support@driveease.in</span>
+              <span>+91 98765 43210</span>
+              <span>DriveEase Fleet Center, Hyderabad, India</span>
             </div>
           </div>
         </div>

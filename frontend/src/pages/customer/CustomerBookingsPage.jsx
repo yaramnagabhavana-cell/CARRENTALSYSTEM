@@ -6,6 +6,7 @@ import BookingStatus from '../../components/BookingStatus';
 import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { bookingApi } from '../../api/bookingApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function CustomerBookingsPage({ historyOnly = false }) {
   const [bookings, setBookings] = useState([]);
@@ -80,7 +81,7 @@ export default function CustomerBookingsPage({ historyOnly = false }) {
     {
       key: 'totalAmount',
       label: 'Amount',
-      render: (b) => <strong>${Number(b.totalAmount).toFixed(2)}</strong>,
+      render: (b) => <strong>{formatINR(b.totalAmount)}</strong>,
     },
     {
       key: 'bookingStatus',

@@ -90,7 +90,7 @@ export default function MaintenanceForm({ vehicles = [], initialData, onSubmit, 
         </div>
 
         <div className="form-group">
-          <label className="form-label">Maintenance Cost ($)</label>
+          <label className="form-label">Maintenance Cost (₹)</label>
           <input
             type="number"
             min="0"

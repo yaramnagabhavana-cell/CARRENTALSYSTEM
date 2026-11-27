@@ -7,6 +7,7 @@ import Loading from '../../components/Loading';
 import ErrorMessage from '../../components/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
 import { vehicleApi } from '../../api/vehicleApi';
+import { formatINR } from '../../utils/formatCurrency';
 
 export default function AdminVehiclesPage() {
   const [vehicles, setVehicles] = useState([]);
@@ -104,7 +105,7 @@ export default function AdminVehiclesPage() {
     {
       key: 'dailyPrice',
       label: 'Daily Price',
-      render: (v) => <strong>${Number(v.dailyPrice).toFixed(2)}</strong>,
+      render: (v) => <strong>{formatINR(v.dailyPrice)}</strong>,
     },
     {
       key: 'availabilityStatus',

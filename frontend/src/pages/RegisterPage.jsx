@@ -122,7 +122,7 @@ export default function RegisterPage() {
                   <input
                     type="tel"
                     className="form-control"
-                    placeholder="+1 555 234 5678"
+                    placeholder="+91 98765 43210"
                     value={form.phone}
                     onChange={(e) => handleChange('phone', e.target.value)}
                     required
@@ -133,7 +133,7 @@ export default function RegisterPage() {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Street, City, State"
+                    placeholder="Street, City, State, India"
                     value={form.address}
                     onChange={(e) => handleChange('address', e.target.value)}
                     required

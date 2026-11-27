@@ -1,5 +1,6 @@
 import React from 'react';
 import { Calendar, Fuel, Palette, Settings2, ShieldCheck, Users } from 'lucide-react';
+import { formatINR } from '../utils/formatCurrency';
 
 const FALLBACK_CAR_IMAGE =
   'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=80';
@@ -51,7 +52,7 @@ export default function VehicleDetails({ vehicle }) {
             <span style={{ fontWeight: 600, color: '#475569' }}>Daily Rental Rate</span>
             <div>
               <span style={{ fontSize: '1.7rem', fontWeight: 800, color: '#0f172a' }}>
-                ${Number(vehicle.dailyPrice).toFixed(2)}
+                {formatINR(vehicle.dailyPrice)}
               </span>
               <span style={{ color: '#64748b', fontSize: '0.9rem' }}> / day</span>
             </div>
