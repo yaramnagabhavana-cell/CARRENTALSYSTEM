@@ -1,5 +1,5 @@
 server:
-  port: 8761
+  port: ${PORT:8761}
 
 spring:
   application:
@@ -7,11 +7,11 @@ spring:
 
 eureka:
   instance:
-    hostname: localhost
+    hostname: ${RAILWAY_PRIVATE_DOMAIN:localhost}
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://${RAILWAY_PRIVATE_DOMAIN:localhost}:${PORT:8761}/eureka/
   server:
     enable-self-preservation: false

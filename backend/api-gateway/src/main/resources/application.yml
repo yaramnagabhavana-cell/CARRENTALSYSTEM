@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -13,11 +13,11 @@ spring:
       globalcors:
         corsConfigurations:
           '[/**]':
-            allowedOrigins:
-              - "http://localhost:3000"
-              - "http://localhost:5173"
-              - "http://127.0.0.1:3000"
-              - "http://127.0.0.1:5173"
+            allowedOriginPatterns:
+              - "http://localhost:*"
+              - "http://127.0.0.1:*"
+              - "https://*.up.railway.app"
+              - "${FRONTEND_URL:https://*.up.railway.app}"
             allowedMethods:
               - GET
               - POST
@@ -51,7 +51,9 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
   instance:
-    prefer-ip-address: true
+    hostname: ${RAILWAY_PRIVATE_DOMAIN:localhost}
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    non-secure-port: ${PORT:8080}
 
 jwt:
   secret: ${JWT_SECRET:DriveEaseLocalDevFallbackJwtKeyChangeInProd2026!}
