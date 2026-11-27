@@ -24,9 +24,9 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
   instance:
-    hostname: ${RAILWAY_PRIVATE_DOMAIN:localhost}
+    hostname: ${RENDER_EXTERNAL_HOSTNAME:${RAILWAY_PRIVATE_DOMAIN:localhost}}
     prefer-ip-address: ${EUREKA_PREFER_IP:true}
-    non-secure-port: ${PORT:8083}
+    non-secure-port: ${EUREKA_NON_SECURE_PORT:${PORT:8083}}
 
 jwt:
   secret: ${JWT_SECRET:DriveEaseLocalDevFallbackJwtKeyChangeInProd2026!}
