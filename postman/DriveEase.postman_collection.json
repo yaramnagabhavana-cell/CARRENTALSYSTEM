@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "DriveEase Car Rental & Fleet Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Alex Carter\",\n  \"email\": \"alex@example.com\",\n  \"phone\": \"+1 555 234 5678\",\n  \"password\": \"Customer@123\",\n  \"confirmPassword\": \"Customer@123\",\n  \"address\": \"100 Main Street, Austin, TX\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"Customer@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Users - Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/users/profile"
+      }
+    },
+    {
+      "name": "Vehicles - Browse All",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/vehicles"
+      }
+    },
+    {
+      "name": "Vehicles - Search & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/vehicles/search?category=SUV&transmission=Automatic&sort=price_asc"
+      }
+    },
+    {
+      "name": "Vehicles - Add Vehicle (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/vehicles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleName\": \"Kia Seltos GTX\",\n  \"brand\": \"Kia\",\n  \"model\": \"Seltos\",\n  \"registrationNumber\": \"DE-01-KS-7701\",\n  \"category\": \"SUV\",\n  \"fuelType\": \"Petrol\",\n  \"transmission\": \"Automatic\",\n  \"seatingCapacity\": 5,\n  \"manufacturingYear\": 2025,\n  \"color\": \"Glacier White\",\n  \"dailyPrice\": 74.00,\n  \"description\": \"Compact SUV with panoramic sunroof and ventilated seats.\",\n  \"currentMileage\": 2500\n}"
+        }
+      }
+    },
+    {
+      "name": "Bookings - Check Availability",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings/check-availability?vehicleId=1&pickupDateTime=2026-12-10T10:00:00&returnDateTime=2026-12-13T10:00:00"
+      }
+    },
+    {
+      "name": "Bookings - Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": 1,\n  \"pickupDateTime\": \"2026-12-10T10:00:00\",\n  \"returnDateTime\": \"2026-12-13T10:00:00\",\n  \"pickupLocation\": \"DriveEase City Hub\",\n  \"dropoffLocation\": \"DriveEase Airport Terminal\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Bookings - My Bookings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings/my-bookings"
+      }
+    },
+    {
+      "name": "Bookings - Update Status (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/bookings/1/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"adminRemarks\": \"Approved for pickup\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Maintenance - Add Record (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/api/maintenance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": 1,\n  \"maintenanceType\": \"Scheduled Servicing\",\n  \"description\": \"Periodic 10,000 km inspection and oil replacement\",\n  \"startDate\": \"2026-12-20\",\n  \"expectedCompletionDate\": \"2026-12-22\",\n  \"maintenanceCost\": 180.00,\n  \"maintenanceStatus\": \"SCHEDULED\",\n  \"remarks\": \"Scheduled at main workshop\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Notifications - Get My Notifications",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/notifications"
+      }
+    },
+    {
+      "name": "Admin - Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/dashboard"
+      }
+    },
+    {
+      "name": "Admin - Vehicle Lifecycle History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/vehicle-history/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+package com.driveease.user.repository;
+
+import com.driveease.user.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmailIgnoreCase(String email);
+    boolean existsByEmailIgnoreCase(String email);
+    List<User> findByRoleOrderByCreatedAtDesc(User.Role role);
+    long countByRole(User.Role role);
+}
